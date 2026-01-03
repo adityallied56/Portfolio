@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aditya Vashisht | Digital Marketing Specialist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+        :root {
+            --accent: #D4AF37;
+            --dark: #0F0F0F;
+            --gray: #1E1E1E;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .serif { font-family: 'Playfair Display', serif; }
+
+        .slide {
+            display: none;
+            min-height: 100vh;
+            padding: 2rem;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .slide.active { display: flex; flex-direction: column; justify-content: center; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .accent-border { border-left: 4px solid var(--accent); }
+        .gold-text { color: var(--accent); }
+        .btn-gold { 
+            background: var(--accent); 
+            color: black; 
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover { 
+            background: white; 
+            transform: scale(1.05); 
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .nav-dot.active {
+            background: var(--accent);
+            transform: scale(1.3);
+        }
+
+        .card {
+            background: var(--gray);
+            border: 1px solid #333;
+            transition: border 0.3s ease;
+        }
+        .card:hover { border-color: var(--accent); }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: transparent;
+            width: 100%;
+            z-index: 100;
+        }
+        .progress-bar {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Navigation Dots -->
+    <div class="fixed right-8 top-1/2 -translate-y-1/2 flex flex-col gap-4 z-50 hidden md:flex">
+        <div class="nav-dot active" onclick="goToSlide(0)" title="Home"></div>
+        <div class="nav-dot" onclick="goToSlide(1)" title="About"></div>
+        <div class="nav-dot" onclick="goToSlide(2)" title="Expertise"></div>
+        <div class="nav-dot" onclick="goToSlide(3)" title="SEO Case Study"></div>
+        <div class="nav-dot" onclick="goToSlide(4)" title="Ads Case Study"></div>
+        <div class="nav-dot" onclick="goToSlide(5)" title="Contact"></div>
+    </div>
+
+    <!-- Slide 1: Hero -->
+    <section class="slide active" id="slide0">
+        <div class="max-w-6xl mx-auto w-full grid md:grid-cols-2 items-center gap-12">
+            <div>
+                <p class="gold-text tracking-widest mb-4 font-bold">PORTFOLIO 2026</p>
+                <h1 class="text-6xl md:text-8xl serif mb-6 leading-tight">Aditya<br><span class="gold-text">Vashisht</span></h1>
+                <div class="accent-border pl-6 mb-8">
+                    <p class="text-xl text-gray-400 max-w-md">Digital Growth Specialist. Architecting high-performance marketing systems for B2B & Healthcare brands.</p>
+                </div>
+                <button onclick="nextSlide()" class="btn-gold px-8 py-3 font-bold uppercase tracking-widest text-sm">Explore Work <i class="fas fa-arrow-right ml-2"></i></button>
+            </div>
+            <div class="relative hidden md:block">
+                <div class="absolute -inset-4 border border-[#D4AF3733] translate-x-4 translate-y-4"></div>
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800" alt="Strategy" class="relative grayscale hover:grayscale-0 transition-all duration-700">
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 2: About -->
+    <section class="slide" id="slide1">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl serif mb-12">The Strategy Behind The Growth</h2>
+            <p class="text-2xl text-gray-300 leading-relaxed mb-8">
+                I don’t just run campaigns—I build <span class="gold-text font-bold">digital growth systems</span>. With 7+ years of experience, I bridge the gap between creative storytelling and hard data.
+            </p>
+            <div class="grid grid-cols-3 gap-8 mt-12">
+                <div class="p-4">
+                    <h3 class="text-4xl gold-text font-bold mb-2">7+</h3>
+                    <p class="text-xs uppercase tracking-widest text-gray-500">Years Experience</p>
+                </div>
+                <div class="p-4">
+                    <h3 class="text-4xl gold-text font-bold mb-2">85%</h3>
+                    <p class="text-xs uppercase tracking-widest text-gray-500">Organic Growth</p>
+                </div>
+                <div class="p-4">
+                    <h3 class="text-4xl gold-text font-bold mb-2">B2B,B2C,D2C</h3>
+                    <p class="text-xs uppercase tracking-widest text-gray-500">Expertise</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 3: Core Expertise -->
+    <section class="slide" id="slide2">
+        <div class="max-w-6xl mx-auto w-full">
+            <h2 class="text-3xl serif mb-16 text-center italic">Core Competencies</h2>
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="card p-8 text-center">
+                    <i class="fas fa-search text-3xl gold-text mb-6"></i>
+                    <h3 class="font-bold mb-4 uppercase tracking-tighter">SEO Mastery</h3>
+                    <p class="text-sm text-gray-400">Technical audits, keyword architecture, and long-form authority content.</p>
+                </div>
+                <div class="card p-8 text-center">
+                    <i class="fas fa-chart-line text-3xl gold-text mb-6"></i>
+                    <h3 class="font-bold mb-4 uppercase tracking-tighter">Paid Performance</h3>
+                    <p class="text-sm text-gray-400">Precision-targeted Google & Meta ads focused on lead quality over quantity.</p>
+                </div>
+                <div class="card p-8 text-center">
+                    <i class="fab fa-linkedin text-3xl gold-text mb-6"></i>
+                    <h3 class="font-bold mb-4 uppercase tracking-tighter">B2B Social</h3>
+                    <p class="text-sm text-gray-400">LinkedIn growth strategies designed to reach decision-makers and CEOs.</p>
+                </div>
+                <div class="card p-8 text-center">
+                    <i class="fas fa-pen-nib text-3xl gold-text mb-6"></i>
+                    <h3 class="font-bold mb-4 uppercase tracking-tighter">Copywriting</h3>
+                    <p class="text-sm text-gray-400">High-converting landing pages and industry-specific storytelling.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 4: Case Study 1 (SEO) -->
+    <section class="slide" id="slide3">
+        <div class="max-w-6xl mx-auto w-full">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="order-2 md:order-1">
+                    <div class="bg-white/5 p-12 border border-white/10">
+                        <h4 class="gold-text mb-2 uppercase tracking-widest text-xs">Healthcare Case Study</h4>
+                        <h2 class="text-4xl serif mb-6">Organic Dominance</h2>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start gap-4">
+                                <span class="gold-text mt-1">●</span>
+                                <div><span class="font-bold">Challenge:</span> Low visibility in high-competition medical keywords.</div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="gold-text mt-1">●</span>
+                                <div><span class="font-bold">Strategy:</span> 2,000-word authority pillar pages + technical health fixes + new wesite development with seo friendly.</div>
+                            </li>
+                        </ul>
+                        <div class="border-t border-white/10 pt-6">
+                            <p class="text-5xl serif gold-text font-bold">+85%</p>
+                            <p class="text-sm uppercase tracking-widest mt-2">Organic Traffic Increase</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2">
+                    <h2 class="text-6xl font-bold opacity-10 absolute -mt-12 select-none">SEARCH</h2>
+                    <p class="text-xl leading-relaxed text-gray-400">Achieved Top 5 rankings for primary industry keywords within 10 months, transforming the website into a consistent B2B enquiry engine.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 5: Case Study 2 (Ads) -->
+    <section class="slide" id="slide4">
+        <div class="max-w-6xl mx-auto w-full text-center">
+            <h4 class="gold-text mb-4 uppercase tracking-widest text-xs">Paid Media Performance</h4>
+            <h2 class="text-5xl serif mb-16">B2B Lead Generation</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 border border-white/5 bg-white/5">
+                    <p class="text-sm text-gray-500 uppercase mb-4">Cost Management</p>
+                    <p class="text-4xl serif gold-text">-30% CPL</p>
+                </div>
+                <div class="p-8 border border-white/5 bg-white/5">
+                    <p class="text-sm text-gray-500 uppercase mb-4">Lead Quality</p>
+                    <p class="text-4xl serif gold-text">2x HQ Leads</p>
+                </div>
+                <div class="p-8 border border-white/5 bg-white/5">
+                    <p class="text-sm text-gray-500 uppercase mb-4">Conversion Rate</p>
+                    <p class="text-4xl serif gold-text">+15% Growth</p>
+                </div>
+            </div>
+            <p class="mt-12 text-gray-400 max-w-2xl mx-auto">Focused on Search Ads with intent-based targeting and custom-designed landing pages to ensure every click counts.</p>
+        </div>
+    </section>
+
+    <!-- Slide 6: Contact -->
+    <section class="slide" id="slide5">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-5xl serif mb-8">Let's Build Your <span class="gold-text italic">Growth System</span></h2>
+            <p class="text-gray-400 mb-12">Currently available for high-impact roles and strategic consulting.</p>
+            
+            <div class="flex flex-wrap justify-center gap-6 mb-16">
+                <a href="mailto:adityavashisht@email.com" class="card px-8 py-4 flex items-center gap-3">
+                    <i class="fas fa-envelope gold-text"></i> Email Me - adityavashisht66@gmail.com
+                </a>
+                </a>
+                <a href="#" class="card px-8 py-4 flex items-center gap-3">
+                    <i class="fas fa-phone gold-text"></i> +91-7982827455
+                </a>
+            </div>
+
+            <div class="text-xs text-gray-600 uppercase tracking-widest">
+                Aditya Vashisht &copy; 2026 • All Rights Reserved
+            </div>
+        </div>
+    </section>
+
+    <!-- Controls -->
+    <div class="fixed bottom-8 left-8 flex gap-4 z-50">
+        <button onclick="prevSlide()" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-all">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button onclick="nextSlide()" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-all">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 6;
+
+        function updateProgress() {
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function showSlide(index) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-dot').forEach(d => d.classList.remove('active'));
+            
+            document.getElementById('slide' + index).classList.add('active');
+            document.querySelectorAll('.nav-dot')[index].classList.add('active');
+            
+            currentSlide = index;
+            updateProgress();
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            } else {
+                showSlide(0);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextSlide();
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevSlide();
+        });
+
+        // Touch gestures
+        let touchstartX = 0;
+        let touchendX = 0;
+        
+        document.addEventListener('touchstart', e => touchstartX = e.changedTouches[0].screenX);
+        document.addEventListener('touchend', e => {
+            touchendX = e.changedTouches[0].screenX;
+            if (touchstartX - touchendX > 50) nextSlide();
+            if (touchendX - touchstartX > 50) prevSlide();
+        });
+
+        updateProgress();
+    </script>
+</body>
+</html>
